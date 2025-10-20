@@ -1,0 +1,11 @@
+---
+R1:
+    username: admin
+    password: admin
+    platform: vr-sros
+    hostname: 172.20.20.37
+R2:
+    username: admin
+    password: admin
+    platform: vr-sros
+    hostname: 172.20.20.38

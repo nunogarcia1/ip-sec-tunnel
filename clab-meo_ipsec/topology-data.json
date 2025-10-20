@@ -1,0 +1,100 @@
+{
+  "name": "meo_ipsec",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-ee784a22d822",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "mtu": 1500,
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "R1": {
+      "index": "0",
+      "shortname": "R1",
+      "longname": "clab-meo_ipsec-R1",
+      "fqdn": "R1.meo_ipsec.io",
+      "group": "",
+      "labdir": "/home/nuno/clab-quickstart/meo-ipsec/clab-meo_ipsec/R1",
+      "kind": "vr-sros",
+      "image": "registry.srlinux.dev/pub/vr-sros:25.7.R2",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.37",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::25",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-ee784a22d822",
+        "clab-node-group": "",
+        "clab-node-kind": "vr-sros",
+        "clab-node-lab-dir": "/home/nuno/clab-quickstart/meo-ipsec/clab-meo_ipsec/R1",
+        "clab-node-longname": "clab-meo_ipsec-R1",
+        "clab-node-name": "R1",
+        "clab-node-type": "cp: cpu=2 min_ram=4 chassis=sr-1e slot=A card=cpm-e ___ lc: cpu=4 min_ram=6 chassis=sr-1e slot=1 card=iom-e mda/1=me2-100gb-ms-qsfp28 mda/2=isa2-tunnel ___",
+        "clab-owner": "nuno",
+        "clab-topo-file": "/home/nuno/clab-quickstart/meo-ipsec/meo_ipsec.yml",
+        "containerlab": "meo_ipsec"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R2": {
+      "index": "1",
+      "shortname": "R2",
+      "longname": "clab-meo_ipsec-R2",
+      "fqdn": "R2.meo_ipsec.io",
+      "group": "",
+      "labdir": "/home/nuno/clab-quickstart/meo-ipsec/clab-meo_ipsec/R2",
+      "kind": "vr-sros",
+      "image": "registry.srlinux.dev/pub/vr-sros:25.7.R2",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.38",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::26",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-ee784a22d822",
+        "clab-node-group": "",
+        "clab-node-kind": "vr-sros",
+        "clab-node-lab-dir": "/home/nuno/clab-quickstart/meo-ipsec/clab-meo_ipsec/R2",
+        "clab-node-longname": "clab-meo_ipsec-R2",
+        "clab-node-name": "R2",
+        "clab-node-type": "cp: cpu=2 min_ram=4 chassis=sr-1e slot=A card=cpm-e ___ lc: cpu=4 min_ram=6 chassis=sr-1e slot=1 card=iom-e mda/1=me2-100gb-ms-qsfp28 mda/2=isa2-tunnel ___",
+        "clab-owner": "nuno",
+        "clab-topo-file": "/home/nuno/clab-quickstart/meo-ipsec/meo_ipsec.yml",
+        "containerlab": "meo_ipsec"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "a": {
+        "node": "R1",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:e5:32:09",
+        "peer": "z"
+      },
+      "z": {
+        "node": "R2",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:b2:2c:04",
+        "peer": "a"
+      }
+    }
+  ]
+}

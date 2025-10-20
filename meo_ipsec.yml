@@ -1,0 +1,21 @@
+name: meo_ipsec
+topology:
+  nodes:
+    R1:
+      kind: vr-sros
+      type: >-
+        cp: cpu=2 min_ram=4 chassis=sr-1e slot=A card=cpm-e ___
+        lc: cpu=4 min_ram=6 chassis=sr-1e slot=1 card=iom-e mda/1=me2-100gb-ms-qsfp28 mda/2=isa2-tunnel ___
+      image: registry.srlinux.dev/pub/vr-sros:25.7.R2
+      license: ../license-sros-r25
+      #startup-config: CGNAT1.txt
+    R2:
+      kind: vr-sros
+      type: >-
+        cp: cpu=2 min_ram=4 chassis=sr-1e slot=A card=cpm-e ___
+        lc: cpu=4 min_ram=6 chassis=sr-1e slot=1 card=iom-e mda/1=me2-100gb-ms-qsfp28 mda/2=isa2-tunnel ___
+      image: registry.srlinux.dev/pub/vr-sros:25.7.R2
+      license: ../license-sros-r25
+      #startup-config: CGNAT1.txt
+  links:
+      - endpoints: ["R1:eth1", "R2:eth1"]
